@@ -37,8 +37,8 @@ describe('telas renderizam sem erro', () => {
     ['Dívidas', <Dividas dados={dados} recarregar={noop} />],
     ['Conta', <Conta dados={dados} userId={J} email="j@x.com" tema="sistema" setTema={noop} recarregar={noop} irPara={noop} />],
     ['Família', <Familia dados={dados} userId={J} admin recarregar={noop} irPara={noop} />],
-    ['Cartões', <Cartoes dados={dados} recarregar={noop} aoEditarDespesa={noop} />],
-    ['Receitas', <Receitas dados={dados} recarregar={noop} />],
+    ['Cartões', <Cartoes dados={dados} recarregar={noop} aoEditarDespesa={noop} mes={2027 * 12} minMes={2027 * 12} setMes={noop} />],
+    ['Receitas', <Receitas dados={dados} recarregar={noop} mes={2027 * 12} minMes={2027 * 12} setMes={noop} />],
   ] as const) {
     it(nome, () => {
       const html = renderToString(el)

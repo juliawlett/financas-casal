@@ -146,8 +146,8 @@ export default function Casa({ larId, userId, email }: { larId: string; userId: 
         {aba === 'mes' && <Mes dados={dados} userId={userId} mes={Math.max(mes, inicioCtrl)} busca={busca} setBusca={setBusca} recarregar={carregar} aoLancar={() => setForm({ editando: null })} aoEditar={d => setForm({ editando: d })} />}
         {aba === 'planejamento' && <Planejamento dados={dados} userId={userId} recarregar={carregar} />}
         {aba === 'dividas' && <Dividas dados={dados} recarregar={carregar} />}
-        {aba === 'receitas' && <Receitas dados={dados} recarregar={carregar} />}
-        {aba === 'cartoes' && <Cartoes dados={dados} recarregar={carregar} aoEditarDespesa={d => setForm({ editando: d })} />}
+        {aba === 'receitas' && <Receitas dados={dados} recarregar={carregar} mes={Math.max(mes, inicioCtrl)} minMes={inicioCtrl} setMes={setMes} />}
+        {aba === 'cartoes' && <Cartoes dados={dados} recarregar={carregar} aoEditarDespesa={d => setForm({ editando: d })} mes={Math.max(mes, inicioCtrl)} minMes={inicioCtrl} setMes={setMes} />}
         {aba === 'conta' && <Conta dados={dados} userId={userId} email={email} tema={tema} setTema={setTema} recarregar={carregar} irPara={irPara} />}
         {aba === 'familia' && <Familia dados={dados} userId={userId} admin={admin} recarregar={carregar} irPara={irPara} />}
       </main>

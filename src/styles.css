@@ -483,3 +483,33 @@ button.icone.chamar { color: var(--primaria-texto); background: var(--primaria-c
   .abas-linha .abas { width: 100%; overflow-x: auto; }
   .abas-linha .divisor { display: none; }
 }
+
+/* ---------- Páginas internas (cartões, receitas) ---------- */
+.trilha { font-size: .8rem; color: var(--suave); margin-bottom: 6px; }
+.cabecalho-pagina h1 { font-size: 1.6rem; margin-bottom: 2px; }
+.cabecalho-pagina { align-items: flex-end; }
+.nav-mes-pagina { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--borda); border-radius: 10px; background: var(--superficie); padding: 2px 4px; }
+.nav-mes-pagina > span { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; min-width: 150px; justify-content: center; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.kpi { gap: 6px; padding: 18px 20px; }
+.kpi-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .88rem; }
+.kpi-icone { display: inline-flex; color: var(--primaria-texto); background: var(--primaria-clara); border-radius: 8px; padding: 4px; }
+.kpi-icone:has(.chip-pessoa) { background: none; padding: 0; }
+.kpi-valor { font-size: 1.55rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.kpi-linha { display: block; font-size: 1.02rem; }
+.kpi-rodape { border-top: 1px solid var(--borda); padding-top: 8px; margin-top: 4px; }
+.pilula.neutra { background: var(--superficie-2); color: var(--suave); }
+.card.sem-padding { padding: 0; overflow: hidden; }
+.barra-filtros { padding: 16px 18px; margin: 0; border-bottom: 1px solid var(--borda); }
+.tabela-rolagem.sem-borda { border: 0; border-radius: 0; }
+.contagem { align-self: center; padding-top: 14px; }
+.titulo-tabela { padding: 16px 18px 12px; margin: 0; border-bottom: 1px solid var(--borda); }
+.cartao-nome { display: flex; align-items: center; gap: 12px; }
+.icone-banco { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: .78rem; flex-shrink: 0; letter-spacing: -.02em; }
+.icone-banco.generico { background: var(--superficie-2); color: var(--suave); border: 1px solid var(--borda); }
+.uso-limite { display: flex; flex-direction: column; gap: 3px; min-width: 170px; }
+.mini-barra.larga { width: 130px; }
+button.icone.texto { gap: 6px; font-size: .84rem; color: var(--texto); padding: 6px 8px; }
+.chip-pessoa { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 3px; border: 1px solid var(--borda); border-radius: 99px; font-size: .82rem; background: var(--superficie); }
+.avatar.mini { width: 20px; height: 20px; font-size: .62rem; }
+.selo-info { background: color-mix(in srgb, var(--azul) 14%, transparent); color: var(--azul); }
