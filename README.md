@@ -12,6 +12,7 @@ Parcelas e despesas fixas são lançadas uma vez e aparecem sozinhas nos meses c
    1. `supabase/schema.sql`
    2. `supabase/002_tetos_meta_dividas.sql`
    3. `supabase/003_admin_familia.sql`
+   4. `supabase/004_inicio_controle.sql`
 3. Em **Authentication → URL Configuration**, coloque em *Site URL* o endereço do app
    (no começo `http://localhost:5173`; depois o da Vercel).
 4. Em **Project Settings → API**, copie a *Project URL* e a *anon public key*.
@@ -62,7 +63,10 @@ no topo do arquivo. Ele se recusa a rodar se a casa já tiver gastos, para não 
 - **Dívidas:** valor cheio, oferta do mês (histórico mês a mês, menor oferta, variação),
   desconto, status, "cabe na sobra?" e andamento. Gastos da categoria Dívidas podem ser
   vinculados a uma dívida e contam como já pago.
-- **Receitas e Cartões:** salários fixos/avulsos e cartões com limite.
+- **Receitas e Cartões:** listas compactas com criar/editar em janela. Cada cartão abre a fatura
+  mês a mês (com "parcela x de n") e todos os lançamentos (valor, valor cheio, período, quanto falta).
+- **Início do controle:** em Família → Casa. Meses antes não aparecem nem entram em sobra, metas
+  ou alertas; o que vence depois (ex.: fatura de janeiro) conta no mês em que vence.
 - **Topo:** seletor de mês, botão de lançar gasto (abre em janela), sino de alertas (tetos,
   limite do cartão, vencimentos em até 3 dias, meses no vermelho, ofertas a conferir) e menu da conta.
 - **Minha conta:** nome, troca de e-mail e senha, tema (automático, claro ou escuro, salvo na conta).
@@ -84,6 +88,7 @@ no topo do arquivo. Ele se recusa a rodar se a casa já tiver gastos, para não 
 supabase/schema.sql                 tabelas, RLS e funções (criar_lar, entrar_no_lar, novo_codigo_convite)
 supabase/002_tetos_meta_dividas.sql tetos, meta de renda, vínculo gasto ↔ dívida
 supabase/003_admin_familia.sql      papel admin/membro e regras da família
+supabase/004_inicio_controle.sql    mês de início do controle (meses antes não contam)
 supabase/importar_planilha.sql      dados atuais da planilha
 src/lib/mes.ts                      regras do mês, projeção, meta, tetos, dívidas (+ mes.test.ts)
 src/pages/                          Login, EntrarNaCasa, Casa (carrega os dados e as abas)

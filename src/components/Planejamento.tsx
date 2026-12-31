@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { lerValor, reais } from '../lib/formato'
-import { meta, mesAtual, primeiroDia, projecao, resumoDivida, rotuloCurto, rotuloMes, sobraDe, tituloMes, type MesIdx } from '../lib/mes'
+import { idx, meta, mesAtual, primeiroDia, projecao, resumoDivida, rotuloCurto, rotuloMes, sobraDe, tituloMes, type MesIdx } from '../lib/mes'
 import type { Despesa } from '../lib/tipos'
 import type { Dados } from '../pages/Casa'
 
@@ -46,7 +46,8 @@ function Grafico({ sobras, metaMensal, meses }: { sobras: number[]; metaMensal: 
 }
 
 export default function Planejamento({ dados, userId, recarregar }: { dados: Dados; userId: string; recarregar: () => void }) {
-  const [inicio, setInicio] = useState(mesAtual())
+  const inicioCtrl = idx(dados.lar.inicio_controle)
+  const [inicio, setInicio] = useState(Math.max(mesAtual(), inicioCtrl))
   const [quem, setQuem] = useState<string>('casa')
   const [reserva, setReserva] = useState(valorTexto(dados.lar.reserva_mensal))
   const [folga, setFolga] = useState(valorTexto(dados.lar.folga_mensal))
@@ -56,7 +57,7 @@ export default function Planejamento({ dados, userId, recarregar }: { dados: Dad
   const [simValor, setSimValor] = useState('')
   const [simParcelas, setSimParcelas] = useState('1')
   const [simQuem, setSimQuem] = useState<string>(userId)
-  const [simMes, setSimMes] = useState(inputDoMes(mesAtual() + 1))
+  const [simMes, setSimMes] = useState(inputDoMes(Math.max(mesAtual() + 1, inicioCtrl)))
   const [simDividas, setSimDividas] = useState<string[]>([])
 
   const metaMensal = (lerValor(reserva) || 0) + (lerValor(folga) || 0)
@@ -121,7 +122,7 @@ export default function Planejamento({ dados, userId, recarregar }: { dados: Dad
   return (
     <div className="pilha-grande">
       <div className="linha-mes">
-        <button aria-label="Começar um mês antes" onClick={() => setInicio(inicio - 1)}>‹</button>
+        <button aria-label="Começar um mês antes" disabled={inicio <= inicioCtrl} onClick={() => setInicio(inicio - 1)}>‹</button>
         <h1 className="mes">12 meses a partir de {rotuloMes(inicio)}</h1>
         <button aria-label="Começar um mês depois" onClick={() => setInicio(inicio + 1)}>›</button>
         <span className="espaco" />

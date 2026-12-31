@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 
-export default function Modal({ titulo, aoFechar, children }: { titulo: string; aoFechar: () => void; children: ReactNode }) {
+export default function Modal({ titulo, aoFechar, children, tamanho = 'medio' }: { titulo: string; aoFechar: () => void; children: ReactNode; tamanho?: 'pequeno' | 'medio' | 'grande' }) {
   useEffect(() => {
     const tecla = (e: KeyboardEvent) => e.key === 'Escape' && aoFechar()
     document.addEventListener('keydown', tecla)
@@ -10,7 +10,7 @@ export default function Modal({ titulo, aoFechar, children }: { titulo: string; 
   }, [aoFechar])
   return (
     <div className="modal-fundo" onMouseDown={e => e.target === e.currentTarget && aoFechar()}>
-      <div className="modal" role="dialog" aria-modal="true" aria-label={titulo}>
+      <div className={`modal modal-${tamanho}`} role="dialog" aria-modal="true" aria-label={titulo}>
         <button className="icone fechar" aria-label="Fechar" onClick={aoFechar}><X size={18} /></button>
         {children}
       </div>

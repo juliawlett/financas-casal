@@ -10,6 +10,7 @@ export interface Lar {
   divisao: Divisao
   reserva_mensal: number
   folga_mensal: number
+  inicio_controle: string // YYYY-MM-01: meses antes disso não contam
 }
 
 export type Papel = 'admin' | 'membro'

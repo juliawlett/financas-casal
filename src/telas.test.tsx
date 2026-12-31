@@ -12,7 +12,7 @@ import type { Dados } from './pages/Casa'
 const J = 'j', N = 'n'
 const d = (descricao: string, valor: number, extra: object) => ({ id: descricao + valor, descricao, valor, de_quem: 'casal', pessoa_id: null, cartao_id: null, tipo: 'fixa', inicio: '2026-12-07', parcelas: null, parar_em: null, categoria: 'Outros', divida_id: null, ...extra })
 const dados = {
-  lar: { id: 'l', nome: 'Nossa casa', codigo_convite: 'ABCD1234', divisao: 'proporcional', reserva_mensal: 300, folga_mensal: 200 },
+  lar: { id: 'l', nome: 'Nossa casa', codigo_convite: 'ABCD1234', divisao: 'proporcional', reserva_mensal: 300, folga_mensal: 200, inicio_controle: '2027-01-01' },
   membros: [{ user_id: J, nome: 'Júlia', papel: 'admin' }, { user_id: N, nome: 'Ana', papel: 'membro' }],
   cartoes: [{ id: 'nu', nome: 'Nubank', dono_id: J, limite: 1000, dia_vencimento: 9, ativo: true }],
   despesas: [
@@ -37,7 +37,7 @@ describe('telas renderizam sem erro', () => {
     ['Dívidas', <Dividas dados={dados} recarregar={noop} />],
     ['Conta', <Conta dados={dados} userId={J} email="j@x.com" tema="sistema" setTema={noop} recarregar={noop} irPara={noop} />],
     ['Família', <Familia dados={dados} userId={J} admin recarregar={noop} irPara={noop} />],
-    ['Cartões', <Cartoes dados={dados} recarregar={noop} />],
+    ['Cartões', <Cartoes dados={dados} recarregar={noop} aoEditarDespesa={noop} />],
     ['Receitas', <Receitas dados={dados} recarregar={noop} />],
   ] as const) {
     it(nome, () => {

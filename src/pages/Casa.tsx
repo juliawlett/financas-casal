@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ok, supabase } from '../lib/supabase'
 import type { Cartao, Despesa, Divida, Lar, Membro, OfertaDivida, Receita, Teto } from '../lib/tipos'
-import { mesAtual } from '../lib/mes'
+import { idx, mesAtual } from '../lib/mes'
 import { gerarAlertas } from '../lib/alertas'
 import { useTema } from '../lib/tema'
 import Topo from '../components/Topo'
@@ -61,7 +61,7 @@ export default function Casa({ larId, userId, email }: { larId: string; userId: 
   const carregar = useCallback(async () => {
     try {
       const [lar, membros, cartoes, despesas, receitas, dividas, ofertas, tetos] = await Promise.all([
-        supabase.from('lares').select('id, nome, codigo_convite, divisao, reserva_mensal, folga_mensal').eq('id', larId).single(),
+        supabase.from('lares').select('id, nome, codigo_convite, divisao, reserva_mensal, folga_mensal, inicio_controle').eq('id', larId).single(),
         supabase.from('membros').select('user_id, nome, papel').order('criado_em'),
         supabase.from('cartoes').select('id, nome, dono_id, limite, dia_vencimento, ativo').order('nome'),
         supabase.from('despesas').select('id, descricao, valor, de_quem, pessoa_id, cartao_id, tipo, inicio, parcelas, parar_em, categoria, divida_id').order('inicio'),
@@ -96,6 +96,10 @@ export default function Casa({ larId, userId, email }: { larId: string; userId: 
   }, [carregar])
 
   const alertas = useMemo(() => (dados ? gerarAlertas(dados) : []), [dados])
+  const inicioCtrl = dados ? idx(dados.lar.inicio_controle) : 0
+
+  // Nunca mostra mês anterior ao início do controle
+  useEffect(() => { if (dados && mes < inicioCtrl) setMes(inicioCtrl) }, [dados, mes, inicioCtrl])
   const fecharForm = useCallback(() => setForm(null), [])
 
   if (erro) {
@@ -104,6 +108,7 @@ export default function Casa({ larId, userId, email }: { larId: string; userId: 
         <div className="card estreito pilha">
           <p className="erro">{erro}</p>
           {/tetos|reserva_mensal|divida_id/.test(erro) && <p className="suave">Falta rodar a migração <code>supabase/002_tetos_meta_dividas.sql</code> no SQL Editor.</p>}
+          {/inicio_controle/.test(erro) && <p className="suave">Falta rodar a migração <code>supabase/004_inicio_controle.sql</code> no SQL Editor.</p>}
           {/papel/.test(erro) && <p className="suave">Falta rodar a migração <code>supabase/003_admin_familia.sql</code> no SQL Editor.</p>}
           <button onClick={carregar}>Tentar de novo</button>
         </div>
@@ -122,7 +127,8 @@ export default function Casa({ larId, userId, email }: { larId: string; userId: 
         abas={ABAS}
         aba={aba}
         irPara={irPara}
-        mes={aba === 'mes' ? mes : null}
+        mes={aba === 'mes' ? Math.max(mes, inicioCtrl) : null}
+        minMes={inicioCtrl}
         setMes={setMes}
         aoLancar={() => setForm({ editando: null })}
         alertas={alertas}
@@ -133,11 +139,11 @@ export default function Casa({ larId, userId, email }: { larId: string; userId: 
         setTema={setTema}
       />
       <main className="conteudo">
-        {aba === 'mes' && <Mes dados={dados} userId={userId} mes={mes} recarregar={carregar} aoLancar={() => setForm({ editando: null })} aoEditar={d => setForm({ editando: d })} />}
+        {aba === 'mes' && <Mes dados={dados} userId={userId} mes={Math.max(mes, inicioCtrl)} recarregar={carregar} aoLancar={() => setForm({ editando: null })} aoEditar={d => setForm({ editando: d })} />}
         {aba === 'planejamento' && <Planejamento dados={dados} userId={userId} recarregar={carregar} />}
         {aba === 'dividas' && <Dividas dados={dados} recarregar={carregar} />}
         {aba === 'receitas' && <Receitas dados={dados} recarregar={carregar} />}
-        {aba === 'cartoes' && <Cartoes dados={dados} recarregar={carregar} />}
+        {aba === 'cartoes' && <Cartoes dados={dados} recarregar={carregar} aoEditarDespesa={d => setForm({ editando: d })} />}
         {aba === 'conta' && <Conta dados={dados} userId={userId} email={email} tema={tema} setTema={setTema} recarregar={carregar} irPara={irPara} />}
         {aba === 'familia' && <Familia dados={dados} userId={userId} admin={admin} recarregar={carregar} irPara={irPara} />}
       </main>

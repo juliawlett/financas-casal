@@ -4,7 +4,7 @@ import {
   PiggyBank, Search, Trash2, TriangleAlert, User, Users,
 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
-import { gastoNaCategoria, parteDe, resumoDoMes, rotuloCurto, situacao, situacaoTeto, type MesIdx } from '../lib/mes'
+import { gastoNaCategoria, idx, parteDe, resumoDoMes, rotuloCurto, situacao, situacaoTeto, type MesIdx } from '../lib/mes'
 import { porcento, reais } from '../lib/formato'
 import { corCategoria } from '../lib/cores'
 import { diasAte, proximosVencimentos } from '../lib/alertas'
@@ -121,7 +121,7 @@ export default function Mes({ dados, userId, mes, recarregar, aoLancar, aoEditar
           <div className="resumo-titulo"><House size={18} /> Sobra da casa</div>
           <div className="valor-linha">
             <strong className={`grande ${tom(resumo.sobra)}`}>{reais(resumo.sobra)}</strong>
-            {anterior.totalReceitas + anterior.totalDespesas > 0 && Math.abs(diff) >= 0.01 && (
+            {mes - 1 >= idx(dados.lar.inicio_controle) && anterior.totalReceitas + anterior.totalDespesas > 0 && Math.abs(diff) >= 0.01 && (
               <span className={`pilula ${diff >= 0 ? 'bom' : 'ruim'}`}>{diff >= 0 ? '+' : '−'}{reais(Math.abs(diff))} vs {rotuloCurto(mes - 1).split('/')[0]}</span>
             )}
           </div>

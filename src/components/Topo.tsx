@@ -17,6 +17,7 @@ export default function Topo(props: {
   aba: string
   irPara: (id: string) => void
   mes: MesIdx | null
+  minMes: MesIdx
   setMes: (m: MesIdx) => void
   aoLancar: () => void
   alertas: Alerta[]
@@ -26,7 +27,7 @@ export default function Topo(props: {
   tema: Tema
   setTema: (t: Tema) => void
 }) {
-  const { abas, aba, irPara, mes, setMes, alertas, nome, email, admin, tema, setTema } = props
+  const { abas, aba, irPara, mes, minMes, setMes, alertas, nome, email, admin, tema, setTema } = props
   const escuro = tema === 'escuro' || (tema === 'sistema' && window.matchMedia?.('(prefers-color-scheme: dark)').matches)
   const importantes = alertas.filter(a => a.tom !== 'info').length
 
@@ -45,7 +46,7 @@ export default function Topo(props: {
       <div className="topo-direita">
         {mes != null && (
           <div className="seletor-mes">
-            <button aria-label="Mês anterior" onClick={() => setMes(mes - 1)}><ChevronLeft size={18} /></button>
+            <button aria-label="Mês anterior" disabled={mes <= minMes} title={mes <= minMes ? 'Início do controle' : undefined} onClick={() => setMes(mes - 1)}><ChevronLeft size={18} /></button>
             <strong>{tituloMes(mes)}</strong>
             <button aria-label="Próximo mês" onClick={() => setMes(mes + 1)}><ChevronRight size={18} /></button>
           </div>

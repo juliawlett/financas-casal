@@ -22,7 +22,8 @@ export const diasAte = (d: Date, hoje = new Date()) => Math.round((meiaNoite(d).
 
 /** Contas e faturas que vencem entre hoje e daqui a `dias` dias. Gastos no cartão viram uma fatura por cartão. */
 export function proximosVencimentos(dados: Dados, hoje = new Date(), dias = 30): Vencimento[] {
-  const agora = mesAtual(hoje)
+  const inicio = idx(dados.lar.inicio_controle)
+  const agora = Math.max(mesAtual(hoje), inicio)
   const lista: Vencimento[] = []
   for (const m of [agora, agora + 1, agora + 2]) {
     const faturas = new Map<string, Vencimento>()
@@ -41,7 +42,7 @@ export function proximosVencimentos(dados: Dados, hoje = new Date(), dias = 30):
     lista.push(...faturas.values())
   }
   return lista
-    .filter(v => { const n = diasAte(v.data, hoje); return n >= 0 && n <= dias })
+    .filter(v => { const n = diasAte(v.data, hoje); return n >= 0 && n <= dias && mesAtual(v.data) >= inicio })
     .sort((a, b) => a.data.getTime() - b.data.getTime() || b.valor - a.valor)
 }
 
@@ -53,7 +54,8 @@ export interface Alerta {
 }
 
 export function gerarAlertas(dados: Dados, hoje = new Date()): Alerta[] {
-  const agora = mesAtual(hoje)
+  // Antes do início do controle, os alertas olham para o primeiro mês controlado
+  const agora = Math.max(mesAtual(hoje), idx(dados.lar.inicio_controle))
   const r = resumoDoMes(dados.despesas, dados.receitas, dados.membros, dados.lar.divisao, agora)
   const nome = (id: string | null) => (id ? dados.membros.find(m => m.user_id === id)?.nome ?? '' : 'Casa')
   const out: Alerta[] = []

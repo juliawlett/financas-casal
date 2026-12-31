@@ -63,8 +63,8 @@ export default function FormDespesa({ dados, userId, editando, aoSalvar, aoCance
   }
 
   return (
-    <form className="card grade-form" onSubmit={salvar}>
-      <h2 className="largo">{e0 ? 'Editar gasto' : 'Lançar gasto'}</h2>
+    <form className="card form-compacto tres" onSubmit={salvar}>
+      <h2 className="largo" style={{ margin: '0 32px 2px 0' }}>{e0 ? 'Editar gasto' : 'Lançar gasto'}</h2>
       {e0 && e0.tipo !== 'avista' && <p className="aviso largo">A mudança vale para todos os meses deste gasto, inclusive os que já passaram.</p>}
       <label className="largo">Descrição<input required value={descricao} onChange={ev => setDescricao(ev.target.value)} placeholder="Mercado, Uber, cadeiras…" /></label>
       <label>Valor {tipo === 'parcelada' ? 'da parcela' : ''}<input required inputMode="decimal" value={valor} onChange={ev => setValor(ev.target.value)} placeholder="0,00" /></label>

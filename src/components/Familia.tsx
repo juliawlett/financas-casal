@@ -17,6 +17,7 @@ export default function Familia({ dados, userId, admin, recarregar, irPara }: {
 }) {
   const [secao, setSecao] = useState<Secao>('casa')
   const [nomeCasa, setNomeCasa] = useState(dados.lar.nome)
+  const [inicio, setInicio] = useState(dados.lar.inicio_controle.slice(0, 7))
   const [copiado, setCopiado] = useState(false)
   const [tetoCat, setTetoCat] = useState<string>('Transporte')
   const [tetoQuem, setTetoQuem] = useState<string>(userId)
@@ -30,9 +31,11 @@ export default function Familia({ dados, userId, admin, recarregar, irPara }: {
 
   const salvarCasa = async (e: FormEvent) => {
     e.preventDefault()
-    const { error } = await supabase.from('lares').update({ nome: nomeCasa.trim() || 'Nossa casa' }).eq('id', dados.lar.id)
+    const linha = { nome: nomeCasa.trim() || 'Nossa casa', inicio_controle: `${inicio}-01` }
+    console.log('[casa] salvando', linha)
+    const { error } = await supabase.from('lares').update(linha).eq('id', dados.lar.id)
     if (error) return falhou('casa', error)
-    feito('Nome da casa atualizado.')
+    feito('Casa atualizada.')
   }
   const mudarDivisao = async (divisao: Divisao) => {
     const { error } = await supabase.from('lares').update({ divisao }).eq('id', dados.lar.id)
@@ -107,9 +110,11 @@ export default function Familia({ dados, userId, admin, recarregar, irPara }: {
         {secao === 'casa' && (
           <section className="card pilha">
             <h2 style={{ margin: 0 }}>Casa</h2>
-            <form className="grade-form" onSubmit={salvarCasa}>
-              <label className="largo">Nome da casa (aparece ao lado do logo)<input disabled={!admin} value={nomeCasa} onChange={e => setNomeCasa(e.target.value)} /></label>
-              {admin && <div className="largo acoes"><button className="primario" disabled={nomeCasa.trim() === dados.lar.nome}>Salvar</button></div>}
+            <form className="form-compacto" onSubmit={salvarCasa}>
+              <label>Nome da casa (aparece ao lado do logo)<input disabled={!admin} value={nomeCasa} onChange={e => setNomeCasa(e.target.value)} /></label>
+              <label>Começar a contar em<input type="month" required disabled={!admin} value={inicio} onChange={e => setInicio(e.target.value)} /></label>
+              <p className="suave largo">Meses antes do início não aparecem e não entram em sobra, metas nem alertas. Gastos de antes que ainda vão vencer (como a fatura de janeiro) continuam contando no mês em que vencem.</p>
+              {admin && <div className="largo acoes"><button className="primario" disabled={nomeCasa.trim() === dados.lar.nome && `${inicio}-01` === dados.lar.inicio_controle}>Salvar</button></div>}
             </form>
             <p className="suave">A meta de reserva e de folga fica em <button className="link" onClick={() => irPara('planejamento')}>Metas</button>.</p>
           </section>
