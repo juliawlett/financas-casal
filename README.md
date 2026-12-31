@@ -67,7 +67,10 @@ no topo do arquivo. Ele se recusa a rodar se a casa já tiver gastos, para não 
   mês a mês (com "parcela x de n") e todos os lançamentos (valor, valor cheio, período, quanto falta).
 - **Início do controle:** em Família → Casa. Meses antes não aparecem nem entram em sobra, metas
   ou alertas; o que vence depois (ex.: fatura de janeiro) conta no mês em que vence.
-- **Topo:** seletor de mês, botão de lançar gasto (abre em janela), sino de alertas (tetos,
+- **Visão geral (home):** saldo da casa com comprometimento da renda, divisão de responsabilidades,
+  gestão de despesas com filtros (moradora, categoria, pagamento, vencimento, busca) e coluna com
+  categorias, vencimentos, tetos e faturas.
+- **Topo:** busca global, seletor de mês em lista, botão de lançar gasto (abre em janela), sino de alertas (tetos,
   limite do cartão, vencimentos em até 3 dias, meses no vermelho, ofertas a conferir) e menu da conta.
 - **Minha conta:** nome, troca de e-mail e senha, tema (automático, claro ou escuro, salvo na conta).
 - **Família:** nome da casa, membros, convite, divisão e tetos. Só a admin (quem criou a casa)

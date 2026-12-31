@@ -27,7 +27,7 @@ export interface Dados {
 }
 
 const ABAS = [
-  { id: 'mes', rotulo: 'Mês' },
+  { id: 'mes', rotulo: 'Visão geral' },
   { id: 'planejamento', rotulo: 'Metas' },
   { id: 'dividas', rotulo: 'Dívidas' },
   { id: 'receitas', rotulo: 'Receitas' },
@@ -50,6 +50,7 @@ export default function Casa({ larId, userId, email }: { larId: string; userId: 
   })
   const [mes, setMes] = useState(mesAtual())
   const [form, setForm] = useState<{ editando: Despesa | null } | null>(null)
+  const [busca, setBusca] = useState('')
   const { tema, setTema } = useTema()
 
   const irPara = (a: string) => {
@@ -131,15 +132,18 @@ export default function Casa({ larId, userId, email }: { larId: string; userId: 
         minMes={inicioCtrl}
         setMes={setMes}
         aoLancar={() => setForm({ editando: null })}
+        busca={busca}
+        setBusca={setBusca}
         alertas={alertas}
-        nome={eu?.nome ?? 'Você'}
+        membros={dados.membros}
+        userId={userId}
         email={email}
         admin={admin}
         tema={tema}
         setTema={setTema}
       />
       <main className="conteudo">
-        {aba === 'mes' && <Mes dados={dados} userId={userId} mes={Math.max(mes, inicioCtrl)} recarregar={carregar} aoLancar={() => setForm({ editando: null })} aoEditar={d => setForm({ editando: d })} />}
+        {aba === 'mes' && <Mes dados={dados} userId={userId} mes={Math.max(mes, inicioCtrl)} busca={busca} setBusca={setBusca} recarregar={carregar} aoLancar={() => setForm({ editando: null })} aoEditar={d => setForm({ editando: d })} />}
         {aba === 'planejamento' && <Planejamento dados={dados} userId={userId} recarregar={carregar} />}
         {aba === 'dividas' && <Dividas dados={dados} recarregar={carregar} />}
         {aba === 'receitas' && <Receitas dados={dados} recarregar={carregar} />}

@@ -32,7 +32,7 @@ const noop = () => {}
 
 describe('telas renderizam sem erro', () => {
   for (const [nome, el] of [
-    ['Mês', <Mes dados={dados} userId={J} mes={2027 * 12} recarregar={noop} aoLancar={noop} aoEditar={noop} />],
+    ['Mês', <Mes dados={dados} userId={J} mes={2027 * 12} busca="" setBusca={noop} recarregar={noop} aoLancar={noop} aoEditar={noop} />],
     ['Planejamento', <Planejamento dados={dados} userId={J} recarregar={noop} />],
     ['Dívidas', <Dividas dados={dados} recarregar={noop} />],
     ['Conta', <Conta dados={dados} userId={J} email="j@x.com" tema="sistema" setTema={noop} recarregar={noop} irPara={noop} />],
