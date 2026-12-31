@@ -1,3 +1,4 @@
+import Logo from '../components/Logo'
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabase'
 
@@ -29,9 +30,9 @@ export default function Login() {
   return (
     <main className="centro">
       <form className="card estreito pilha" onSubmit={enviar}>
-        <div>
-          <h1>Finanças do casal</h1>
-          <p className="suave">{modo === 'entrar' ? 'Entre na sua conta.' : 'Crie sua conta. Cada uma tem a sua.'}</p>
+        <div className="pilha" style={{ alignItems: 'center', textAlign: 'center', gap: 10 }}>
+          <Logo grande />
+                    <p className="suave">{modo === 'entrar' ? 'Entre na sua conta.' : 'Crie sua conta. Cada uma tem a sua.'}</p>
         </div>
         <label>E-mail<input type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
         <label>Senha<input type="password" required minLength={8} autoComplete={modo === 'entrar' ? 'current-password' : 'new-password'} value={senha} onChange={e => setSenha(e.target.value)} /></label>

@@ -3,8 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#4f46e5" />
-    <title>Finanças do casal</title>
+    <meta name="theme-color" content="#f4f5fa" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Nossa casa</title>
+    <script>
+      // Aplica o tema antes de desenhar a página, para não piscar
+      try {
+        var t = localStorage.getItem('tema') || 'sistema';
+        var e = t === 'escuro' || (t === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.tema = e ? 'escuro' : 'claro';
+      } catch (_) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

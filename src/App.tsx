@@ -49,5 +49,5 @@ export default function App() {
   if (carregando || (sessao && !checouLar)) return <main className="centro"><p className="suave">Carregando…</p></main>
   if (!sessao) return <Login />
   if (!larId) return <EntrarNaCasa onPronto={buscarLar} />
-  return <Casa larId={larId} userId={sessao.user.id} />
+  return <Casa larId={larId} userId={sessao.user.id} email={sessao.user.email ?? ''} />
 }

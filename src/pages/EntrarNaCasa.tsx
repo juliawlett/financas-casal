@@ -1,3 +1,4 @@
+import Logo from '../components/Logo'
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabase'
 
@@ -28,8 +29,9 @@ export default function EntrarNaCasa({ onPronto }: { onPronto: () => void }) {
   return (
     <main className="centro">
       <form className="card estreito pilha" onSubmit={enviar}>
-        <div>
-          <h1>Sua casa</h1>
+        <div className="pilha" style={{ alignItems: 'center', textAlign: 'center', gap: 10 }}>
+          <Logo grande />
+          <h2 style={{ margin: 0 }}>Sua casa</h2>
           <p className="suave">Uma pessoa cria a casa e manda o código de convite para a outra.</p>
         </div>
         <div className="segmentado" role="tablist">
